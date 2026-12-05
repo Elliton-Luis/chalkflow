@@ -1,0 +1,77 @@
+# Explain Video Maker
+
+Protótipo de linha de comando que transforma um texto em um vídeo narrado com cenas simples. Uma IA externa, como Gemini, pode chamar os comandos e editar os arquivos intermediários; nenhuma IA é integrada ao programa.
+
+## Requisitos
+
+- Python 3.10 ou superior.
+- FFmpeg e FFprobe; para GPU Intel, FFmpeg com `h264_vaapi` e driver VA-API, ou, para NVIDIA, `h264_nvenc` e driver NVIDIA. `libx264` é usado na opção CPU.
+- `rsvg-convert` (librsvg) para converter os SVGs.
+- Pacote Python `edge-tts` e conexão à internet para narração. O texto é enviado ao serviço de TTS da Microsoft.
+- EasyOCR e PyMuPDF para extração. Na primeira execução do OCR é necessária internet para baixar os modelos; depois o reconhecimento é local e usa CPU.
+
+Instalação em ambiente virtual:
+
+```bash
+python -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+## Primeiro vídeo
+
+Coloque os materiais de origem em `entrada/`. Para reunir todos os arquivos em um único conteúdo intermediário:
+
+```bash
+.venv/bin/python src/principal.py extrair
+```
+
+O resultado é `intermediarios/extracoes/conteudo_completo.txt`, com cada fonte identificada e as páginas dos PDFs numeradas. Todos os materiais servem de base para **um único vídeo**; o texto reunido ainda deve ser trabalhado em um roteiro didático. Subpastas também são processadas. Se houver formato não suportado, o programa informa quais arquivos precisam de atenção e não grava uma extração incompleta.
+
+Para extrair apenas um arquivo ou outra pasta:
+
+```bash
+.venv/bin/python src/principal.py extrair entrada/material.pdf
+```
+
+O resultado fica em `intermediarios/extracoes/material.txt`, identificado por página. O programa extrai o texto selecionável e aplica EasyOCR em páginas escaneadas ou com imagens significativas; texto nativo e trechos adicionais do OCR ficam identificados. Para forçar OCR em todas as páginas, acrescente `--ocr sempre`. É possível indicar `--saida caminho.txt` e `--dpi 300` (100 a 400; padrão 250). O destino não é sobrescrito.
+
+São aceitos PDF, TXT e Markdown em UTF-8, e DOCX. Nos DOCX são extraídos parágrafos e tabelas na ordem do documento; imagens, cabeçalhos e notas não são processados, e a paginação não é inferida. O resultado é material para preparar o roteiro, não um roteiro pronto: confira o original, especialmente fórmulas, tabelas, diagramas, colunas, rotação e texto manuscrito. O OCR pode errar ou duplicar trechos e não interpreta o significado das imagens.
+
+Crie um arquivo UTF-8 com o texto que será narrado. Cada trecho vira uma cena com texto na tela; a duração é determinada pelo áudio. Execute:
+
+```bash
+.venv/bin/python src/principal.py criar entrada/roteiro.txt saida_exemplo
+```
+
+O resultado será `output/saida_exemplo.mp4`; os arquivos de trabalho ficam em `intermediarios/saida_exemplo/`. Escolha um nome que ainda não exista e substitua `entrada/roteiro.txt` pelo caminho do seu arquivo.
+
+A Intel Arc usa VA-API por padrão. Para NVIDIA, acrescente `--gpu nvidia`; para usar processador, `--gpu cpu`. Para escolher um dispositivo Intel específico, use `--dispositivo /dev/dri/renderD128`. O nome final pode ser alterado com `--nome tema_video`. Falhas de GPU são informadas, sem troca silenciosa para CPU.
+
+## Etapas independentes
+
+```bash
+.venv/bin/python src/principal.py preparar entrada/roteiro.txt saida_exemplo
+.venv/bin/python src/principal.py narrar saida_exemplo
+.venv/bin/python src/principal.py renderizar saida_exemplo
+```
+
+Após `preparar`, uma pessoa ou IA pode editar `intermediarios/saida_exemplo/roteiro.json` e os SVGs. O roteiro contém a narração e os caminhos relativos dos arquivos de cada cena. O renderizador aceita SVG e PNG. O comando `narrar` reutiliza áudios existentes: para alterar uma cena, escolha uma nova pasta ou remova manualmente apenas o áudio correspondente antes de executar novamente. A renderização recusa arquivos de saída e intermediários existentes; para uma nova renderização, use outra pasta de trabalho.
+
+A voz padrão é masculina (`pt-BR-AntonioNeural`), com velocidade 8% maior e meio segundo de pausa entre cenas. A pontuação do roteiro orienta as pausas dentro da fala. Para trocar de voz: `narrar saida_exemplo --voz pt-BR-FranciscaNeural`. A implementação de TTS fica em `src/narracao.py`.
+
+## Roteiro didático
+
+Ao preparar roteiros com uma IA ou manualmente, explique o que o assunto é, o que não é, as confusões comuns e exemplos concretos. Adapte a ordem e a profundidade ao tema; acrescente uma breve revisão quando ajudar. Escreva para ser ouvido, com frases claras e pontuação natural, e escolha visuais que expliquem as relações em vez de apenas repetir a narração. A estrutura deve ser elaborada no roteiro: o programa não a gera automaticamente.
+
+## Tipos de vídeo
+
+Escolha um formato ao pedir a produção do vídeo. As instruções ficam em `tipos_video/`:
+
+- [Explicação comum](tipos_video/explicacao_comum.md): uma voz masculina; é o padrão.
+- [Podcast didático](tipos_video/podcast.md): conversa entre uma voz masculina e uma feminina.
+
+Esses arquivos orientam a produção manual ou por uma IA externa; não são opções automáticas do programa. No podcast, as falas de cada voz precisam ser geradas e combinadas separadamente.
+
+## Limites do protótipo
+
+O texto fornecido para criar o vídeo é a própria narração; não há elaboração automática de roteiro, legendas nem animação. O visual padrão é um cartão SVG com texto, não um diagrama gerado por IA. Para usar Excalidraw, exporte o diagrama para SVG ou PNG e coloque seu caminho no roteiro. A criação de diagramas e a orquestração ficam a cargo da IA externa.
