@@ -74,6 +74,10 @@ Escolha um formato ao pedir a produção do vídeo. As instruções ficam em `ti
 
 Esses arquivos orientam a produção manual ou por uma IA externa; não são opções automáticas do programa. No podcast, as falas de cada voz precisam ser geradas e combinadas separadamente.
 
+## Modelos de imagem e design didático
+
+Os padrões visuais e a matriz de decisão para escolher o melhor formato de cada cena estão em [`modelos_imagem/`](modelos_imagem/README.md). Ao criar os SVGs, pesquise e escolha o formato de dados mais claro e memorável para a ideia (sem repetir a fala na tela e variando os modelos entre cenas para evitar monotonia).
+
 ## Limites do protótipo
 
 O texto fornecido para criar o vídeo é a própria narração; não há elaboração automática de roteiro, legendas nem animação. O visual padrão é um cartão SVG com texto, não um diagrama gerado por IA. Para usar Excalidraw, exporte o diagrama para SVG ou PNG e coloque seu caminho no roteiro. A criação de diagramas e a orquestração ficam a cargo da IA externa.
