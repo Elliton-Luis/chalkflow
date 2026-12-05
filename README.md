@@ -1,4 +1,4 @@
-# Explain Video Maker
+# Chalkflow
 
 Protótipo de linha de comando que transforma um texto em um vídeo narrado com cenas simples. Uma IA externa, como Gemini, pode chamar os comandos e editar os arquivos intermediários; nenhuma IA é integrada ao programa.
 
