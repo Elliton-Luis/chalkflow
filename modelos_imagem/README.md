@@ -61,11 +61,11 @@ Use cores com função semântica, nunca de forma aleatória:
 | **1 conceito central e vários satélites** | Hub & Spoke (Núcleo + Raios) | [blocos_ideias.md](blocos_ideias.md) |
 | **4 a 9 pilares ou áreas** | Grade Limpa (2×2 ou 3×3) | [blocos_ideias.md](blocos_ideias.md) |
 | **Comparar vários itens por critérios** | Tabela Minimalista (sem grades pesadas) | [blocos_ideias.md](blocos_ideias.md) |
-| **Etapas sequenciais (3 a 5 passos)** | Linha do Tempo Horizontal | [graficos_diagramas.md](graficos_diagramas.md) |
-| **Processo com monitoramento contínuo** | Ciclo / Caixa Envolvente | [graficos_diagramas.md](graficos_diagramas.md) |
-| **Decisões condicionais (Sim/Não)** | Árvore de Decisão / Fluxograma | [graficos_diagramas.md](graficos_diagramas.md) |
-| **Níveis (Estratégia → Operação)** | Camadas Empilhadas / Pirâmide | [graficos_diagramas.md](graficos_diagramas.md) |
-| **Mecanismo (Entrada → Processo → Valor)** | Ponte / Transformação | [graficos_diagramas.md](graficos_diagramas.md) |
+| **Etapas sequenciais (3 a 5 passos)** | Linha do Tempo Horizontal | [fluxos_hierarquias.md](fluxos_hierarquias.md) |
+| **Processo com monitoramento contínuo** | Ciclo / Caixa Envolvente | [fluxos_hierarquias.md](fluxos_hierarquias.md) |
+| **Decisões condicionais (Sim/Não)** | Árvore de Decisão / Fluxograma | [fluxos_hierarquias.md](fluxos_hierarquias.md) |
+| **Níveis (Estratégia → Operação)** | Camadas Empilhadas / Pirâmide | [fluxos_hierarquias.md](fluxos_hierarquias.md) |
+| **Mecanismo (Entrada → Processo → Valor)** | Ponte / Transformação | [fluxos_hierarquias.md](fluxos_hierarquias.md) |
 | **Máxima, definição ou pergunta-guia** | Citação / Cartão Tipográfico | [falas_citacoes.md](falas_citacoes.md) |
 | **Diálogo entre 2 vozes (Podcast)** | Contraponto em 2 Tons | [falas_citacoes.md](falas_citacoes.md) |
 
