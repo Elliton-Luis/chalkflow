@@ -3,6 +3,8 @@ import re
 import unicodedata
 from pathlib import Path
 
+from cache_extracao import CacheExtracao, CAMINHO_PADRAO
+
 FORMATOS = {'.pdf', '.txt', '.md', '.docx'}
 
 
@@ -75,7 +77,7 @@ class Extrator:
         return resultados
 
 
-def salvar(arquivo, destino, modo='auto', dpi=250):
+def salvar(arquivo, destino, modo='auto', dpi=250, cache_caminho=CAMINHO_PADRAO):
     arquivo, destino = Path(arquivo), Path(destino)
     if destino.exists():
         raise FileExistsError(f'O arquivo já existe: {destino}')
@@ -94,11 +96,22 @@ def salvar(arquivo, destino, modo='auto', dpi=250):
         raise ValueError('O DPI deve estar entre 100 e 400.')
     extrator = Extrator()
     partes = []
-    for fonte in arquivos:
-        nome = fonte.relative_to(arquivo) if arquivo.is_dir() else fonte.name
-        print(f'Processando: {nome}', flush=True)
-        paginas = extrator.extrair(fonte, modo, dpi)
-        partes.append(f'=== Fonte: {nome} ===\n\n' + formatar_paginas(paginas, fonte.suffix.lower() == '.pdf'))
+    vistos = {}
+    cache = CacheExtracao(cache_caminho)
+    try:
+        for fonte in arquivos:
+            nome = str(fonte.relative_to(arquivo) if arquivo.is_dir() else fonte.name)
+            print(f'Processando: {nome}', flush=True)
+            resumo, paginas = cache.obter(fonte, extrator, modo, dpi)
+            formato = fonte.suffix.lower()
+            chave = (resumo, 'texto' if formato in ('.txt', '.md') else formato)
+            if chave in vistos:
+                partes.append(f'=== Fonte: {nome} ===\n[Conteúdo idêntico ao de {vistos[chave]}; não repetido.]')
+            else:
+                vistos[chave] = nome
+                partes.append(f'=== Fonte: {nome} ===\n\n' + formatar_paginas(paginas, fonte.suffix.lower() == '.pdf'))
+    finally:
+        cache.close()
     destino.parent.mkdir(parents=True, exist_ok=True)
     with destino.open('x', encoding='utf-8') as saida:
         saida.write('\n\n'.join(partes) + '\n')

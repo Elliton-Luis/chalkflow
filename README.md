@@ -27,6 +27,8 @@ Coloque os materiais de origem em `entrada/`. Para reunir todos os arquivos em u
 
 O resultado é `intermediarios/extracoes/conteudo_completo.txt`, com cada fonte identificada e as páginas dos PDFs numeradas. Todos os materiais servem de base para **um único vídeo**; o texto reunido ainda deve ser trabalhado em um roteiro didático. Subpastas também são processadas. Se houver formato não suportado, o programa informa quais arquivos precisam de atenção e não grava uma extração incompleta.
 
+Cada arquivo recebe um hash SHA-256. Extrações concluídas ficam no banco local `.dados/extracoes.sqlite3` e são reutilizadas mesmo após reiniciar a aplicação ou renomear o arquivo. Cópias idênticas são identificadas no resultado, mas seu conteúdo não é repetido. A alteração do arquivo ou das opções de OCR produz uma nova extração. Apenas duplicatas byte a byte são detectadas; textos equivalentes em arquivos diferentes não são identificados. Preserve e inclua `.dados/` no backup se quiser manter o histórico; ele não é enviado ao Git porque contém o texto das fontes.
+
 Para extrair apenas um arquivo ou outra pasta:
 
 ```bash
