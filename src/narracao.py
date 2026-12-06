@@ -34,8 +34,8 @@ def _voz_nvidia(voz):
 
 def _pitch_padrao(voz):
     if 'Francisca' in voz or 'Thalita' in voz:
-        return '-8Hz'
-    return '-6Hz'
+        return '-6Hz'
+    return '-4Hz'
 
 
 def _fator_ritmo(ritmo):
@@ -72,10 +72,11 @@ def _narrar_nvidia(texto, destino, voz, ritmo, api_key):
 
 
 def narrar(texto, destino, voz='pt-BR-AntonioNeural', ritmo='+8%', tom=None):
-    """Tenta sintetizar com NVIDIA Build (Magpie TTS); em falha, usa edge-tts."""
+    """Sintetiza com edge-tts (padrão natural); usa NVIDIA Build se TTS_PROVEDOR=nvidia."""
     _carregar_env()
+    provedor = os.environ.get('TTS_PROVEDOR', 'edge').strip().lower()
     api_key = os.environ.get('NVIDIA_API_KEY', '').strip()
-    if api_key:
+    if provedor == 'nvidia' and api_key:
         try:
             _narrar_nvidia(texto, destino, voz, ritmo, api_key)
             return
