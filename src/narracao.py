@@ -1,9 +1,61 @@
+import os
 import subprocess
 import sys
+from pathlib import Path
+
+NVIDIA_TTS_URL = 'https://877104f7-e885-42b9-8de8-f6e4c6303969.invocation.api.nvcf.nvidia.com/v1/audio/synthesize'
+
+
+def _voz_nvidia(voz):
+    if voz.startswith('Magpie-'):
+        return voz
+    if 'Francisca' in voz or 'Isabela' in voz or 'Louise' in voz:
+        return 'Magpie-Multilingual.PT-BR.Isabela'
+    return 'Magpie-Multilingual.PT-BR.Diego'
+
+
+def _fator_ritmo(ritmo):
+    valor = ritmo.strip().rstrip('%')
+    return max(0.5, min(2.0, 1.0 + float(valor) / 100.0))
+
+
+def _narrar_nvidia(texto, destino, voz, ritmo, api_key):
+    destino = Path(destino)
+    wav = destino.with_suffix('.nvidia.tmp.wav')
+    url = os.environ.get('NVIDIA_TTS_URL', NVIDIA_TTS_URL).strip()
+    try:
+        subprocess.run([
+            'curl', '-fsS', '--max-time', '30', '-X', 'POST', url,
+            '-H', f'Authorization: Bearer {api_key}',
+            '-F', f'text={texto}',
+            '-F', 'language=pt-BR',
+            '-F', f'voice={_voz_nvidia(voz)}',
+            '-F', 'encoding=LINEAR_PCM',
+            '-F', 'sample_rate_hz=44100',
+            '--output', str(wav),
+        ], check=True)
+        if not wav.is_file() or wav.stat().st_size < 1000:
+            raise ValueError('Resposta de áudio vazia do NVIDIA NIM.')
+        fator = _fator_ritmo(ritmo)
+        subprocess.run([
+            'ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
+            '-i', str(wav), '-filter:a', f'atempo={fator:.2f}',
+            '-c:a', 'libmp3lame', '-q:a', '2', str(destino),
+        ], check=True)
+    finally:
+        wav.unlink(missing_ok=True)
 
 
 def narrar(texto, destino, voz='pt-BR-AntonioNeural', ritmo='+8%'):
-    """Adaptador TTS; edge-tts envia o texto ao serviço online da Microsoft."""
+    """Tenta sintetizar com NVIDIA Build (Magpie TTS); em falha, usa edge-tts."""
+    api_key = os.environ.get('NVIDIA_API_KEY', '').strip()
+    if api_key:
+        try:
+            _narrar_nvidia(texto, destino, voz, ritmo, api_key)
+            return
+        except (OSError, ValueError, subprocess.CalledProcessError) as erro:
+            Path(destino).unlink(missing_ok=True)
+            print(f'Aviso: NVIDIA NIM falhou ({erro}); usando edge-tts como fallback.', file=sys.stderr)
     subprocess.run([
         sys.executable, '-m', 'edge_tts', '--voice', voz, f'--rate={ritmo}',
         '--text', texto, '--write-media', str(destino),
