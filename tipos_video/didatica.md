@@ -35,6 +35,7 @@ Adapte a quantidade de cenas ao tema, mantendo esta progressão didática:
 
 ## 3. Ritmo, Pausas e Escrita Para Ouvir
 
+- **Tempo necessário para aprender (não encurtar à força):** nunca corte explicações, exemplos ou micro-sínteses apenas para deixar o vídeo curto. O critério não é bater um limite artificial de minutos, mas garantir que cada conceito tenha o tempo necessário para ser compreendido e retido com calma.
 - **Pausa padrão entre cenas:** o renderizador aplica **`1,2s`** de silêncio automático após cada cena (em vez de `0,5s`), dando tempo para a memória de trabalho consolidar o bloco antes do próximo.
 - **Pausas personalizadas no `roteiro.json`:** use o campo opcional `"pausa"` (em segundos) na cena quando precisar de mais tempo:
   - `"pausa": 1.2` → padrão entre explicações.
