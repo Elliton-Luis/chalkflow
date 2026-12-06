@@ -1,6 +1,8 @@
 # Ilustrações Concretas em SVG (Quando o Físico Importa)
 
-Use este modelo **somente quando for necessário**: quando a cena falar de algo **físico, concreto e em que visualizar o objeto ou cenário real realmente ajuda a entender**. Para conceitos abstratos, números ou comparações lógicas, prefira os demais modelos de `modelos_imagem/` (gráficos, matrizes, fluxos, contrastes).
+Use este modelo **somente quando for necessário**: quando a cena falar de algo **físico, concreto e em que visualizar o objeto ou cenário real realmente ajuda a entender** (ex.: copo com água e gelo, garrafa no freezer, lago em corte, satélite em órbita).
+
+> **Contraexemplo (quando NÃO usar):** em temas conceituais ou de gestão — como **Governança de TI e PMBOK** — ficar desenhando ilustrações figurativas (bonequinhos, prédios, laptops decorativos) é desperdício e distração. Nesses casos, use os modelos estruturais de `modelos_imagem/` (camadas, linhas do tempo, matriz RACI, EAP, fluxos e contrastes), que ensinam a relação real do conteúdo.
 
 Quando o visual físico importar, substitua blocos de texto por **desenhos SVG de coisas reais** com **apenas rótulos de 1 a 3 palavras idênticas às faladas no áudio**.
 
