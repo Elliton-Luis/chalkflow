@@ -28,6 +28,7 @@ Baseado na Teoria Cognitiva da Aprendizagem Multimídia (Richard Mayer) e em des
 - **Não Redundância (Modalidade):** a narração explica os detalhes; a tela mostra a **estrutura visual**, palavras-âncora e números-chave.
 - **Espaço Negativo Ativo:** mantenha margens mínimas de `64px` nas laterais (`x="64"` a `1216`) e `32px` a `40px` entre blocos. Não preencha vazios com enfeites.
 - **Textura discreta:** use quando favorecer a atmosfera do tema, com pontos, papel, grade leve ou traços sutis em baixa opacidade. Mantenha contraste e legibilidade, evite texturas sob detalhes importantes e varie com moderação entre cenas; fundos lisos continuam adequados quando forem mais claros.
+- **Fundos prontos:** `src/texturas.py` fornece `fundo_papel('folha')`, `fundo_papel('cartao')` e `fundo_papel('papel')`. Cada função retorna elementos SVG com fibras suaves, uma superfície clara para leitura e leve profundidade; insira-os no início do SVG e desenhe o conteúdo por cima. Não crie fundos concorrentes sobre esses elementos. O gerador básico usa esses três estilos alternadamente; cenas feitas sob medida podem adaptar a composição ou usar fundo liso.
 - **Hierarquia Tipográfica Agressiva:**
   - Nível 1 (Título / Número Herói): `34px` a `96px`, negrito.
   - Nível 2 (Subtítulos / Rótulos de bloco): `21px` a `26px`, negrito.
