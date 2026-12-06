@@ -42,3 +42,4 @@ Adapte a quantidade de cenas ao tema, mantendo esta progressão didática:
   - `"pausa": 3.5` → após uma pergunta ativa para o espectador pensar.
 - **Pontuação respirável:** prefira frases curtas e médias, com vírgulas e pontos finais naturais. Use reticências ou ponto final antes de conclusões importantes para evitar narração corrida.
 - **Velocidade da voz:** a voz padrão usa `+8%` (ritmo ágil e envolvente; a clareza e a retenção vêm de **ficar no conceito, repetir, exemplificar e resumir** + pausas entre cenas, não de arrastar a fala).
+- **Imagem sem competição de leitura:** o slide não deve ter parágrafos para o espectador ler enquanto ouve a fala. Use ilustrações SVG concretas ([`modelos_imagem/ilustracoes_reais.md`](../modelos_imagem/ilustracoes_reais.md)) e rótulos de 1 a 4 palavras com **os mesmos termos** pronunciados no áudio.

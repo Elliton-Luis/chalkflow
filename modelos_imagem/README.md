@@ -21,7 +21,9 @@ Antes de escrever o SVG de uma cena, a IA ou pessoa autora deve seguir 3 passos:
 Baseado na Teoria Cognitiva da Aprendizagem Multimídia (Richard Mayer) e em design minimalista de informação:
 
 - **1 Ideia por Cena:** se a cena tenta explicar dois conceitos desconexos, divida em duas cenas.
-- **Título como Insight, não Rótulo:** prefira títulos que já ensinam algo (ex.: *"99,2% de acurácia pode esconder 0% de detecção"* em vez de *"Exemplo de Fraude"*).
+- **Zero Competição de Leitura (Visual-Primeiro):** nunca coloque frases longas ou parágrafos no slide enquanto o áudio fala outra coisa — o cérebro não consegue ler um texto e ouvir outro ao mesmo tempo. Prefira **desenhos SVG de coisas reais** ([ilustracoes_reais.md](ilustracoes_reais.md)) e **rótulos de 1 a 4 palavras**.
+- **Sincronia de Termos com o Áudio:** as poucas palavras escritas na tela devem ser **exatamente os mesmos termos** falados no áudio (se o áudio diz *"água congelada"*, não escreva *"gelo"* como termo diferente na tela).
+- **Título como Insight Curto:** prefira títulos de poucas palavras alinhados ao que se vê (ex.: *"0,8% de fraude real"*).
 - **Contiguidade Espacial:** coloque rótulos diretamente ao lado ou apontando para a parte do gráfico/diagrama que explicam. Nunca separe legenda e desenho em cantos opostos.
 - **Não Redundância (Modalidade):** a narração explica os detalhes; a tela mostra a **estrutura visual**, palavras-âncora e números-chave.
 - **Espaço Negativo Ativo:** mantenha margens mínimas de `64px` nas laterais (`x="64"` a `1216`) e `32px` a `40px` entre blocos. Não preencha vazios com enfeites.
@@ -52,6 +54,7 @@ Use cores com função semântica, nunca de forma aleatória:
 
 | Natureza da informação na cena | Modelo mais memorável | Arquivo de referência |
 | --- | --- | --- |
+| **Objeto real, experimento ou analogia física** | Ilustração Concreta em SVG | [ilustracoes_reais.md](ilustracoes_reais.md) |
 | **1 número ou taxa chocante** | Número Herói (*Big Stat*) | [graficos_diagramas.md](graficos_diagramas.md) |
 | **Proporção / parte do todo** | Barra Proporcional | [graficos_diagramas.md](graficos_diagramas.md) |
 | **Ranking ou comparação de valores** | Barras Horizontais Ordenadas | [graficos_diagramas.md](graficos_diagramas.md) |
