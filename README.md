@@ -65,6 +65,8 @@ A voz padrão é masculina, com velocidade 8% maior (`+8%`) e `1,2` segundo de p
 
 Siga o padrão de retenção em [tipos_video/didatica.md](tipos_video/didatica.md): vá do concreto para o abstrato, **permaneça em cada conceito** (repetindo em outro ângulo, dando exemplos e fazendo uma micro-síntese antes de avançar), explique o que o assunto é, o que não é e as confusões comuns, e inclua perguntas com pausa ativa (`"pausa": 3.5`) para prática de recuperação antes da revisão final. Não tente deixar o vídeo excessivamente curto: dê o tempo necessário para o aprendizado real. A estrutura deve ser elaborada no roteiro: o programa não a gera automaticamente.
 
+Quando apropriado, acompanhe um exemplo ao longo da aula, compare conceitos parecidos, proponha perguntas de aplicação e retome a pergunta inicial. Para consultar depois, produza também `intermediarios/<tema>/resumo_estudo.md` seguindo o [modelo](tipos_video/resumo_estudo.md), com referências às fontes. O resumo é preparado por uma pessoa ou IA externa; o programa não o redige automaticamente.
+
 ## Tipos de vídeo
 
 Escolha um formato ao pedir a produção do vídeo. As instruções ficam em `tipos_video/`:

@@ -26,6 +26,7 @@ Use este formato quando o usuário pedir podcast ou uma explicação em diálogo
   3. O guia corrige com uma analogia concreta;
   4. Dão um exemplo real;
   5. Quem perguntou resume com as próprias palavras (*"Então você tá dizendo que..."*) antes de avançar.
+- **Fio condutor:** quando adequado, volte ao mesmo exemplo ao longo do diálogo, compare conceitos semelhantes e encerre respondendo à pergunta inicial. Lance ao ouvinte uma situação de aplicação, dê tempo para pensar e explique a resposta. Prepare também o [resumo de estudo](resumo_estudo.md).
 
 ---
 
