@@ -9,7 +9,11 @@ Baseado em evidências de **Teoria da Carga Cognitiva (Sweller)**, **Aprendizage
 ## 1. Os 5 Pilares Obrigatórios de Todo Vídeo
 
 1. **Concreto antes do Abstrato:** nunca comece pelo jargão técnico ou pela fórmula. Comece por uma situação tangível, física ou cotidiana que o espectador já conhece; só depois dê o nome técnico e a regra geral.
-2. **1 Ideia por Cena, Com Tempo Para Respirar:** cada cena deve desenvolver **uma única ideia** em 2 a 4 frases naturais (normalmente `15s a 30s`), explicando o *porquê* e dando um exemplo ou analogia — nunca 1 frase corrida pulando direto para outro assunto.
+2. **Permanência no Conceito (Não Atropelar):** nunca empilhe um conceito novo em cima do outro sem fechar o anterior. Para cada ideia importante, cumpra o ciclo completo:
+   - **Apresentar** a ideia de forma concreta;
+   - **Repetir com outras palavras** (ou por outra analogia);
+   - **Dar exemplos concretos** (1 ou 2 casos trabalhados);
+   - **Fazer uma micro-síntese** (*"Em resumo, até aqui..."*) antes de passar para o próximo conceito.
 3. **Exemplo Trabalhado Passo a Passo (*Worked Example*):** ao ensinar um processo, cálculo ou método, mostre o passo a passo em cenas dedicadas em vez de comprimir tudo em um único resumo.
 4. **Prática de Recuperação (*Retrieval Practice*) com Pausa Ativa:** pelo menos uma vez no meio do vídeo (e antes da revisão final), faça uma pergunta direta ao espectador e configure `"pausa": 3.5` (em segundos) naquela cena do `roteiro.json`. O silêncio de 3 a 4 segundos força o cérebro a tentar lembrar antes da cena seguinte revelar a resposta.
 5. **Retomada Espaçada dentro do Vídeo:** ao introduzir um conceito novo, conecte-o explicitamente ao conceito anterior (*"Lembra da regra X que vimos há pouco? Ela explica exatamente por que..."*).
@@ -37,4 +41,4 @@ Adapte a quantidade de cenas ao tema, mantendo esta progressão didática:
   - `"pausa": 2.0` → após um conceito denso ou revelação importante.
   - `"pausa": 3.5` → após uma pergunta ativa para o espectador pensar.
 - **Pontuação respirável:** prefira frases curtas e médias, com vírgulas e pontos finais naturais. Use reticências ou ponto final antes de conclusões importantes para evitar narração corrida.
-- **Velocidade da voz:** a voz padrão usa `+4%` (ritmo conversacional claro, sem atropelar a compreensão).
+- **Velocidade da voz:** a voz padrão usa `+8%` (ritmo ágil e envolvente; a clareza e a retenção vêm de **ficar no conceito, repetir, exemplificar e resumir** + pausas entre cenas, não de arrastar a fala).
