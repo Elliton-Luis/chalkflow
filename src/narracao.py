@@ -27,9 +27,15 @@ def _carregar_env():
 def _voz_nvidia(voz):
     if voz.startswith('Magpie-'):
         return voz
-    if 'Francisca' in voz or 'Isabela' in voz or 'Louise' in voz:
-        return 'Magpie-Multilingual.PT-BR.Isabela'
-    return 'Magpie-Multilingual.PT-BR.Diego'
+    if 'Francisca' in voz or 'Thalita' in voz or 'Isabela' in voz or 'Louise' in voz:
+        return os.environ.get('NVIDIA_VOICE_FEMALE', 'Magpie-Multilingual.PT-BR.Isabela').strip()
+    return os.environ.get('NVIDIA_VOICE_MALE', 'Magpie-Multilingual.PT-BR.Diego').strip()
+
+
+def _pitch_padrao(voz):
+    if 'Francisca' in voz or 'Thalita' in voz:
+        return '-8Hz'
+    return '-6Hz'
 
 
 def _fator_ritmo(ritmo):
@@ -57,14 +63,15 @@ def _narrar_nvidia(texto, destino, voz, ritmo, api_key):
         fator = _fator_ritmo(ritmo)
         subprocess.run([
             'ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
-            '-i', str(wav), '-filter:a', f'atempo={fator:.2f}',
+            '-i', str(wav), '-filter:a',
+            f'atempo={fator:.2f},equalizer=f=160:t=q:w=1.2:g=2.5',
             '-c:a', 'libmp3lame', '-q:a', '2', str(destino),
         ], check=True)
     finally:
         wav.unlink(missing_ok=True)
 
 
-def narrar(texto, destino, voz='pt-BR-AntonioNeural', ritmo='+8%'):
+def narrar(texto, destino, voz='pt-BR-AntonioNeural', ritmo='+8%', tom=None):
     """Tenta sintetizar com NVIDIA Build (Magpie TTS); em falha, usa edge-tts."""
     _carregar_env()
     api_key = os.environ.get('NVIDIA_API_KEY', '').strip()
@@ -75,7 +82,9 @@ def narrar(texto, destino, voz='pt-BR-AntonioNeural', ritmo='+8%'):
         except (OSError, ValueError, subprocess.CalledProcessError) as erro:
             Path(destino).unlink(missing_ok=True)
             print(f'Aviso: NVIDIA NIM falhou ({erro}); usando edge-tts como fallback.', file=sys.stderr)
+    pitch = tom if tom is not None else _pitch_padrao(voz)
     subprocess.run([
-        sys.executable, '-m', 'edge_tts', '--voice', voz, f'--rate={ritmo}',
+        sys.executable, '-m', 'edge_tts', '--voice', voz,
+        f'--rate={ritmo}', f'--pitch={pitch}',
         '--text', texto, '--write-media', str(destino),
     ], check=True)
