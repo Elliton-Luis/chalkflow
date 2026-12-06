@@ -72,17 +72,23 @@ def _narrar_nvidia(texto, destino, voz, ritmo, api_key):
 
 
 def narrar(texto, destino, voz='pt-BR-AntonioNeural', ritmo='+8%', tom=None):
-    """Sintetiza com edge-tts (padrão natural); usa NVIDIA Build se TTS_PROVEDOR=nvidia."""
+    """Prefere Magpie quando há chave; permite selecionar explicitamente o edge-tts."""
     _carregar_env()
-    provedor = os.environ.get('TTS_PROVEDOR', 'edge').strip().lower()
     api_key = os.environ.get('NVIDIA_API_KEY', '').strip()
+    provedor = os.environ.get('TTS_PROVEDOR', 'auto').strip().lower()
+    if provedor not in ('auto', 'nvidia', 'edge'):
+        raise ValueError('TTS_PROVEDOR deve ser auto, nvidia ou edge.')
+    if provedor == 'nvidia' and not api_key:
+        raise ValueError('TTS_PROVEDOR=nvidia exige NVIDIA_API_KEY.')
+    if provedor == 'auto':
+        provedor = 'nvidia' if api_key else 'edge'
     if provedor == 'nvidia' and api_key:
         try:
             _narrar_nvidia(texto, destino, voz, ritmo, api_key)
             return
         except (OSError, ValueError, subprocess.CalledProcessError) as erro:
             Path(destino).unlink(missing_ok=True)
-            print(f'Aviso: NVIDIA NIM falhou ({erro}); usando edge-tts como fallback.', file=sys.stderr)
+            print(f'Aviso: NVIDIA NIM falhou ({type(erro).__name__}); usando edge-tts como fallback.', file=sys.stderr)
     pitch = tom if tom is not None else _pitch_padrao(voz)
     subprocess.run([
         sys.executable, '-m', 'edge_tts', '--voice', voz,

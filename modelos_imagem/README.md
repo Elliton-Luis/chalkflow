@@ -27,6 +27,7 @@ Baseado na Teoria Cognitiva da Aprendizagem Multimídia (Richard Mayer) e em des
 - **Contiguidade Espacial:** coloque rótulos diretamente ao lado ou apontando para a parte do gráfico/diagrama que explicam. Nunca separe legenda e desenho em cantos opostos.
 - **Não Redundância (Modalidade):** a narração explica os detalhes; a tela mostra a **estrutura visual**, palavras-âncora e números-chave.
 - **Espaço Negativo Ativo:** mantenha margens mínimas de `64px` nas laterais (`x="64"` a `1216`) e `32px` a `40px` entre blocos. Não preencha vazios com enfeites.
+- **Textura discreta:** use quando favorecer a atmosfera do tema, com pontos, papel, grade leve ou traços sutis em baixa opacidade. Mantenha contraste e legibilidade, evite texturas sob detalhes importantes e varie com moderação entre cenas; fundos lisos continuam adequados quando forem mais claros.
 - **Hierarquia Tipográfica Agressiva:**
   - Nível 1 (Título / Número Herói): `34px` a `96px`, negrito.
   - Nível 2 (Subtítulos / Rótulos de bloco): `21px` a `26px`, negrito.

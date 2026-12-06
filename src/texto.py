@@ -34,7 +34,9 @@ def criar_svg(texto, numero, total):
         for i, linha in enumerate(linhas)
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><pattern id="pontos" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#64748b"/></pattern></defs>
 <rect width="1280" height="720" fill="#f8fafc"/>
+<rect width="1280" height="720" fill="url(#pontos)" opacity="0.12"/>
 <rect x="0" y="0" width="18" height="720" fill="#2563eb"/>
 <g font-family="sans-serif">{elementos}<text x="100" y="650" font-size="22" fill="#64748b">{numero} / {total}</text></g>
 </svg>'''
