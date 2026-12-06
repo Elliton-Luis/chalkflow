@@ -1,6 +1,8 @@
-# Ilustrações Concretas em SVG (Coisas Reais, Sem Parágrafos)
+# Ilustrações Concretas em SVG (Quando o Físico Importa)
 
-Quando o espectador precisa **ler frases na tela** enquanto **ouve outra frase no áudio**, os dois canais competem e a atenção quebra. A solução é substituir blocos de texto por **desenhos SVG de coisas reais** (objetos, cenários em corte, metáforas físicas) com **apenas rótulos de 1 a 3 palavras idênticas às faladas no áudio**.
+Use este modelo **somente quando for necessário**: quando a cena falar de algo **físico, concreto e em que visualizar o objeto ou cenário real realmente ajuda a entender**. Para conceitos abstratos, números ou comparações lógicas, prefira os demais modelos de `modelos_imagem/` (gráficos, matrizes, fluxos, contrastes).
+
+Quando o visual físico importar, substitua blocos de texto por **desenhos SVG de coisas reais** com **apenas rótulos de 1 a 3 palavras idênticas às faladas no áudio**.
 
 ---
 
