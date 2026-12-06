@@ -4,6 +4,24 @@ import sys
 from pathlib import Path
 
 NVIDIA_TTS_URL = 'https://877104f7-e885-42b9-8de8-f6e4c6303969.invocation.api.nvcf.nvidia.com/v1/audio/synthesize'
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def _carregar_env():
+    env_path = RAIZ / '.env'
+    if not env_path.is_file():
+        return
+    for linha in env_path.read_text(encoding='utf-8').splitlines():
+        linha = linha.strip()
+        if not linha or linha.startswith('#') or '=' not in linha:
+            continue
+        chave, valor = linha.split('=', 1)
+        chave = chave.strip()
+        if chave.startswith('export '):
+            chave = chave[7:].strip()
+        valor = valor.strip().strip('"').strip("'")
+        if chave:
+            os.environ.setdefault(chave, valor)
 
 
 def _voz_nvidia(voz):
@@ -48,6 +66,7 @@ def _narrar_nvidia(texto, destino, voz, ritmo, api_key):
 
 def narrar(texto, destino, voz='pt-BR-AntonioNeural', ritmo='+8%'):
     """Tenta sintetizar com NVIDIA Build (Magpie TTS); em falha, usa edge-tts."""
+    _carregar_env()
     api_key = os.environ.get('NVIDIA_API_KEY', '').strip()
     if api_key:
         try:
