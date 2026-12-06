@@ -58,9 +58,12 @@ def renderizar(pasta, saida=None, gpu='intel', dispositivo=None):
         else:
             raise ValueError(f'Formato visual não suportado: {visual.suffix}; use SVG ou PNG.')
         segundos = duracao(audio)
+        pausa = float(cena.get('pausa', 1.2))
+        if pausa < 0:
+            raise ValueError(f'Pausa inválida na cena {indice}: {pausa}')
         executar('ffmpeg', '-hide_banner', '-loglevel', 'error', '-n', *opcoes_entrada,
                  '-loop', '1', '-framerate', '25', '-i', png, '-i', audio,
-                 '-t', f'{segundos + 0.5:.3f}', '-af', 'apad=pad_dur=0.5', '-vf',
+                 '-t', f'{segundos + pausa:.3f}', '-af', f'apad=pad_dur={pausa:.3f}', '-vf',
                  f'scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2:white,{filtro}',
                  *codec, '-c:a', 'aac',
                  '-ar', '44100', '-ac', '2', segmento)

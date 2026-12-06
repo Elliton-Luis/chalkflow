@@ -59,11 +59,11 @@ A Intel Arc usa VA-API por padrão. Para NVIDIA, acrescente `--gpu nvidia`; para
 
 Após `preparar`, uma pessoa ou IA pode editar `intermediarios/saida_exemplo/roteiro.json` e os SVGs. O roteiro contém a narração e os caminhos relativos dos arquivos de cada cena. O renderizador aceita SVG e PNG. O comando `narrar` reutiliza áudios existentes: para alterar uma cena, escolha uma nova pasta ou remova manualmente apenas o áudio correspondente antes de executar novamente. A renderização recusa arquivos de saída e intermediários existentes; para uma nova renderização, use outra pasta de trabalho.
 
-A voz padrão é masculina (`pt-BR-AntonioNeural`), com velocidade 8% maior e meio segundo de pausa entre cenas. A pontuação do roteiro orienta as pausas dentro da fala. Para trocar de voz: `narrar saida_exemplo --voz pt-BR-FranciscaNeural`. A implementação de TTS fica em `src/narracao.py`.
+A voz padrão é masculina (`pt-BR-AntonioNeural`), com velocidade conversacional clara (`+4%`) e `1,2` segundo de pausa padrão entre cenas (podendo definir `"pausa"` por cena no `roteiro.json`, como `3.5` após perguntas ativas). A pontuação do roteiro orienta as pausas dentro da fala. Para trocar de voz: `narrar saida_exemplo --voz pt-BR-FranciscaNeural`. A implementação de TTS fica em `src/narracao.py`.
 
 ## Roteiro didático
 
-Ao preparar roteiros com uma IA ou manualmente, explique o que o assunto é, o que não é, as confusões comuns e exemplos concretos. Adapte a ordem e a profundidade ao tema; acrescente uma breve revisão quando ajudar. Escreva para ser ouvido, com frases claras e pontuação natural, e escolha visuais que expliquem as relações em vez de apenas repetir a narração. A estrutura deve ser elaborada no roteiro: o programa não a gera automaticamente.
+Siga o padrão de retenção em [tipos_video/didatica.md](tipos_video/didatica.md): vá do concreto para o abstrato, desenvolva uma ideia por cena com calma e exemplos trabalhados, explique o que o assunto é, o que não é e as confusões comuns, e inclua perguntas com pausa ativa (`"pausa": 3.5`) para prática de recuperação antes da revisão final. A estrutura deve ser elaborada no roteiro: o programa não a gera automaticamente.
 
 ## Tipos de vídeo
 
