@@ -67,6 +67,14 @@ Siga o padrão de retenção em [tipos_video/didatica.md](tipos_video/didatica.m
 
 Quando apropriado, acompanhe um exemplo ao longo da aula, compare conceitos parecidos, proponha perguntas de aplicação e retome a pergunta inicial. Para consultar depois, produza também `intermediarios/<tema>/resumo_estudo.md` seguindo o [modelo](tipos_video/resumo_estudo.md), com referências às fontes. O resumo é preparado por uma pessoa ou IA externa; o programa não o redige automaticamente.
 
+Para exportar o resumo já escrito em Markdown para PDF e EPUB, execute:
+
+```bash
+.venv/bin/python src/principal.py exportar-resumo intermediarios/<tema>/resumo_estudo.md
+```
+
+Os dois arquivos são criados ao lado do Markdown, sem substituir arquivos existentes. Para gerar apenas um, use `--formato pdf` ou `--formato epub`. A exportação mantém o texto e a estrutura do resumo; não acrescenta nem verifica fatos.
+
 ## Tipos de vídeo
 
 Escolha um formato ao pedir a produção do vídeo. As instruções ficam em `tipos_video/`:

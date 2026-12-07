@@ -85,6 +85,9 @@ def main():
     comando.add_argument('--saida', help='Caminho de saída .txt (não sobrescreve)')
     comando.add_argument('--ocr', choices=('auto', 'sempre'), default='auto')
     comando.add_argument('--dpi', type=int, default=250)
+    comando = comandos.add_parser('exportar-resumo', help='Converte um resumo Markdown para PDF e/ou EPUB')
+    comando.add_argument('arquivo', help='Arquivo resumo_estudo.md')
+    comando.add_argument('--formato', choices=('pdf', 'epub', 'ambos'), default='ambos')
     args = parser.parse_args()
     try:
         if args.comando == 'extrair':
@@ -94,6 +97,12 @@ def main():
             nome = 'conteudo_completo' if origem.is_dir() else origem.stem
             destino = Path(args.saida) if args.saida else raiz / 'intermediarios' / 'extracoes' / (nome + '.txt')
             print(f'Texto extraído: {salvar(origem, destino, args.ocr, args.dpi)}')
+            return 0
+        if args.comando == 'exportar-resumo':
+            from exportar_resumo import exportar
+            formatos = ('pdf', 'epub') if args.formato == 'ambos' else (args.formato,)
+            for destino in exportar(args.arquivo, formatos):
+                print(f'Resumo exportado: {destino}')
             return 0
         pasta = Path(args.pasta)
         if not pasta.is_absolute() and len(pasta.parts) == 1:

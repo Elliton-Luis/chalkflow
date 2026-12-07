@@ -2,6 +2,7 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
@@ -22,6 +23,7 @@ class SelecaoNarracaoTest(unittest.TestCase):
     @patch.object(narracao, '_narrar_nvidia')
     @patch.object(narracao.subprocess, 'run')
     def test_edge_pode_ser_escolhido(self, executar, nvidia, carregar):
+        executar.return_value = SimpleNamespace(returncode=0, stderr='')
         with patch.dict(os.environ, {'NVIDIA_API_KEY': 'teste', 'TTS_PROVEDOR': 'edge'}, clear=True):
             narracao.narrar('Olá', 'saida.mp3')
         nvidia.assert_not_called()
