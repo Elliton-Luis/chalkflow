@@ -90,8 +90,12 @@ def narrar(texto, destino, voz='pt-BR-AntonioNeural', ritmo='+8%', tom=None):
             Path(destino).unlink(missing_ok=True)
             print(f'Aviso: NVIDIA NIM falhou ({type(erro).__name__}); usando edge-tts como fallback.', file=sys.stderr)
     pitch = tom if tom is not None else _pitch_padrao(voz)
-    subprocess.run([
+    resultado = subprocess.run([
         sys.executable, '-m', 'edge_tts', '--voice', voz,
         f'--rate={ritmo}', f'--pitch={pitch}',
         '--text', texto, '--write-media', str(destino),
-    ], check=True)
+    ], capture_output=True, text=True)
+    if resultado.returncode != 0:
+        # Só o fim do erro: a barra de progresso do edge-tts não deve poluir o log.
+        print(resultado.stderr[-400:], file=sys.stderr)
+        raise subprocess.CalledProcessError(resultado.returncode, 'edge_tts')

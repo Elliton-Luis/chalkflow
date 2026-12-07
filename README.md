@@ -78,7 +78,7 @@ Esses arquivos orientam a produção manual ou por uma IA externa; não são op�
 
 ## Modelos de imagem e design didático
 
-Os padrões visuais e a matriz de decisão para escolher o melhor formato de cada cena estão em [`modelos_imagem/`](modelos_imagem/README.md). Ao criar os SVGs, pesquise e escolha o formato de dados mais claro e memorável para a ideia (sem repetir a fala na tela e variando os modelos entre cenas para evitar monotonia).
+Os padrões visuais e a matriz de decisão para escolher o melhor formato de cada cena estão em [`modelos_imagem/`](modelos_imagem/README.md). Os modelos mais usados já existem como código: no `roteiro.json`, informe `"modelo"` e `"dados"` e gere os SVGs com `principal.py visuais <pasta>` (veja [modelos_prontos.md](modelos_imagem/modelos_prontos.md)). Ao criar visuais à mão, pesquise e escolha o formato de dados mais claro e memorável para a ideia (sem repetir a fala na tela e variando os modelos entre cenas para evitar monotonia).
 
 O visual básico alterna fundos leves inspirados em folha, cartão e papel. As texturas reutilizáveis estão em `src/texturas.py`; visuais personalizados podem usá-las ou escolher outro fundo conforme o assunto.
 

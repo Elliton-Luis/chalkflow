@@ -4,6 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from modelos import renderizar_modelo
 from narracao import narrar
 from renderizacao import renderizar
 from texto import criar_svg, dividir
@@ -34,11 +35,30 @@ def narrar_cenas(pasta, voz):
             continue
         print(f'Gerando {destino}...', flush=True)
         try:
-            narrar(cena['texto'], destino, voz)
+            narrar(cena['texto'], destino, cena.get('voz', voz))
         except (OSError, subprocess.CalledProcessError):
             # O adaptador pode deixar um arquivo incompleto ao falhar.
             destino.unlink(missing_ok=True)
             raise
+
+
+def gerar_visuais(pasta, sobrescrever=False):
+    pasta = Path(pasta)
+    caminho = pasta / 'roteiro.json'
+    roteiro = json.loads(caminho.read_text(encoding='utf-8'))
+    cenas = roteiro['cenas']
+    for indice, cena in enumerate(cenas, 1):
+        if 'modelo' not in cena:
+            continue
+        cena.setdefault('visual', f'cena_{indice:03}.svg')
+        cena.setdefault('audio', f'cena_{indice:03}.mp3')
+        destino = pasta / cena['visual']
+        if destino.exists() and not sobrescrever:
+            print(f'Visual existente, mantido: {destino}')
+            continue
+        destino.write_text(renderizar_modelo(cena['modelo'], cena.get('dados', {}), indice, len(cenas)), encoding='utf-8')
+        print(f'Visual gerado ({cena["modelo"]}): {destino}')
+    caminho.write_text(json.dumps(roteiro, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 def main():
@@ -54,6 +74,9 @@ def main():
     comando = comandos.add_parser('narrar')
     comando.add_argument('pasta')
     comando.add_argument('--voz', default='pt-BR-AntonioNeural')
+    comando = comandos.add_parser('visuais', help='Gera SVGs a partir dos modelos em roteiro.json')
+    comando.add_argument('pasta')
+    comando.add_argument('--sobrescrever', action='store_true')
     comando = comandos.add_parser('renderizar')
     comando.add_argument('pasta')
     adicionar_renderizacao(comando)
@@ -78,6 +101,9 @@ def main():
             interna = raiz / 'intermediarios' / pasta
             if args.comando in ('criar', 'preparar') or not pasta.exists():
                 pasta = interna
+        if args.comando == 'visuais':
+            gerar_visuais(pasta, args.sobrescrever)
+            return 0
         if args.comando in ('criar', 'preparar'):
             preparar(args.texto, pasta)
         if args.comando in ('criar', 'narrar'):
